@@ -36,7 +36,7 @@
     };
   }
   function el(cls, html) { var n = document.createElement('div'); n.className = cls; n.innerHTML = html; return n; }
-  var BOWL = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 15h34a17 17 0 0 1-34 0z" fill="currentColor"/><rect x="11.5" y="13" width="17" height="17" rx="2.5" fill="#cf2e28" stroke="#fff" stroke-width="1.6"/><path d="M14.5 16.5h11M20 16.5v10.5M20 21.5h4.5M16.2 21.5v5.5M14 27h12" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>';
+  var BOWL = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 15h34a17 17 0 0 1-34 0z" fill="currentColor"/><circle cx="20" cy="21.5" r="9.6" fill="#cf2e28" stroke="#fff" stroke-width="1.6"/><path d="M16 17.2h8M20 17.2v9M20 21.6h3.6M17.2 21.6v5M15 26.4h10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
 
   window.wonderbowlMap = function (container, data, colors) {
     var maplibregl = window.maplibregl;

@@ -2,7 +2,7 @@
 Run:  python3 _build/pages.py   then  python3 _build/fonts.py  (re-subsets the Chinese fonts)"""
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '18'  # cache-bust: bump on every CSS/JS change
+V = '20'  # cache-bust: bump on every CSS/JS change
 
 BUSINESS = {'en': 'Wonderbowl', 'zh': 'Wonderbowl'}
 OFFICIAL_URL = 'https://maps.app.goo.gl/sCWmzcvtEZfXeiHs5'   # no website yet: their Google Maps listing
@@ -39,8 +39,8 @@ def bowl(cls='bowl-o', title=None):
     hidden = '' if title else ' aria-hidden="true"'
     return (f'<svg class="{cls}" viewBox="0 0 40 40"{hidden} role="img">{t}'
             '<path d="M3 15h34a17 17 0 0 1-34 0z" fill="currentColor"/>'
-            '<rect x="11.5" y="13" width="17" height="17" rx="2.5" fill="#cf2e28" stroke="#fff" stroke-width="1.6"/>'
-            '<path d="M14.5 16.5h11M20 16.5v10.5M20 21.5h4.5M16.2 21.5v5.5M14 27h12" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"/>'
+            '<circle cx="20" cy="21.5" r="9.6" fill="#cf2e28" stroke="#fff" stroke-width="1.6"/>'
+            '<path d="M16 17.2h8M20 17.2v9M20 21.6h3.6M17.2 21.6v5M15 26.4h10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>'
             '</svg>')
 
 def wordmark(lang, href):
@@ -172,11 +172,11 @@ def map_data(lang):
     d['home']['note'] = '16 Baxter Gate'
     return json.dumps(d, ensure_ascii=False, separators=(',', ':'))
 
-WINDOW_WORDS = ['rice', 'noodles', 'sushi', 'snacks']
 
-def window_letters():
-    cols = ''.join('<span class="col">' + ''.join(f'<span data-l="{c}"></span>' for c in w) + '</span>' for w in WINDOW_WORDS)
-    return f'<div class="letters" aria-hidden="true">{cols}</div>'
+def hero_art(lang):
+    label = '新菜上桌' if lang == 'zh' else 'New on our menu'
+    return (f'<div class="hero-art">{hand("chopsticks", "hero-hand")}{sparkle("hs-1")}{sparkle("hs-2")}'
+            f'<a class="new-sticker" href="menu.html#new"><span>{label}</span>{arrow()}</a></div>')
 
 # ---------- dishes ----------
 DISHES = {
@@ -285,7 +285,7 @@ def index(lang):
   <section class="window" aria-labelledby="h1">
     <div class="window-frame">
       <div class="frost"></div><div class="clear"></div>
-      {window_letters()}
+      {hero_art(lang)}
       <div class="window-text">
         {sparkle('sp-1')}{sparkle('sp-2')}
         <h1 id="h1">{T['h1']}</h1>
@@ -360,13 +360,13 @@ def menu(lang):
     b = '../' if lang == 'zh' else ''
     T = L(dict(title='Menu · Wonderbowl! Loughborough', desc='Rice, noodles, sushi and snacks at Wonderbowl, 16 Baxter Gate, Loughborough.',
                h1='Rice, noodles, sushi, snacks',
-               lead='Read down the window: the menu comes in the same four columns.',
+               lead='The four words on our shop window, and what’s new this season.',
                note='Prices for the rest of the menu are on Deliveroo or at the counter.', order='Order on Deliveroo',
                drink_h='Drinks', drink_p='Taiwanese and Japanese teas, juices, sodas and beer, in the fridge by the counter.',
                fridge_alt='The drinks fridge at Wonderbowl'),
           dict(title='菜單 · Wonderbowl! Loughborough', desc='Wonderbowl 菜單：飯、麵、壽司、小吃。Loughborough Baxter Gate 16 號。',
                h1='飯、麵、壽司、小吃',
-               lead='跟店門口窗上寫的一樣，菜單分成四欄。',
+               lead='跟店門口窗上寫的一樣：飯、麵、壽司、小吃，還有新上的菜。',
                note='其他菜色的價格，請看 Deliveroo 或到櫃台問。', order='Deliveroo 外送',
                drink_h='飲料', drink_p='台灣和日本的茶飲、果汁、汽水和啤酒，就在櫃台旁的冰箱。',
                fridge_alt='Wonderbowl 的飲料冰箱'))[lang]
@@ -380,7 +380,7 @@ def menu(lang):
             sub = '' if lang == 'zh' else f'<span class="zh" lang="zh-Hant">{d["zh"]}</span>'
             items += f'<li class="dish" id="{k}">{pic}<div><h3>{d["name"][lang]} {sub}</h3><p>{d["d"][lang]}</p></div></li>'
         secs += f'''<section class="menu-sec" id="{sid}" aria-labelledby="h-{sid}">
-      <h2 id="h-{sid}"><span class="vert" aria-hidden="true">{''.join(f'<span data-l="{c}"></span>' for c in sid)}</span><span class="label">{sname[lang]}</span></h2>
+      <h2 id="h-{sid}">{sparkle()}<span class="label">{sname[lang]}</span></h2>
       <ul class="dishes">{items}</ul>
     </section>'''
     tabs = f'<a href="#new">{"新菜" if lang=="zh" else "New"}</a>' + ''.join(f'<a href="#{sid}">{sname[lang]}</a>' for sid, sname in SECTIONS)
@@ -411,7 +411,7 @@ def menu(lang):
     {new_sec}
     {secs}
     <section class="menu-sec drinks-sec" aria-labelledby="h-drinks">
-      <h2 id="h-drinks"><span class="vert" aria-hidden="true">{''.join(f'<span data-l="{c}"></span>' for c in 'drinks')}</span><span class="label">{T['drink_h']}</span></h2>
+      <h2 id="h-drinks">{sparkle()}<span class="label">{T['drink_h']}</span></h2>
       <div class="drinks-row">{img('fridge', T['fridge_alt'], 900, 1200, 'fridge', base=b)}<p>{T['drink_p']}</p></div>
     </section>
   </div>
