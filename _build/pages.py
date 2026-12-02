@@ -2,7 +2,7 @@
 Run:  python3 _build/pages.py   then  python3 _build/fonts.py  (re-subsets the Chinese fonts)"""
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '15'  # cache-bust: bump on every CSS/JS change
+V = '18'  # cache-bust: bump on every CSS/JS change
 
 BUSINESS = {'en': 'Wonderbowl', 'zh': 'Wonderbowl'}
 OFFICIAL_URL = 'https://maps.app.goo.gl/sCWmzcvtEZfXeiHs5'   # no website yet: their Google Maps listing
@@ -46,6 +46,26 @@ def bowl(cls='bowl-o', title=None):
 def wordmark(lang, href):
     return (f'<a class="wordmark" href="{href}" aria-label="Wonderbowl!{" 首頁" if lang=="zh" else " home"}">'
             f'<span aria-hidden="true">Wonderb</span>{bowl()}<span aria-hidden="true">wl!</span></a>')
+
+
+# ---------- line illustrations, drawn after the hands, sparkles and arrows on Wonderbowl's printed menu ----------
+_HAND = ('<path class="fillbg" d="M196 10 C176 10 156 20 142 34 C130 46 116 60 104 70 C96 76 100 88 110 84 C122 78 134 70 144 64 '
+         'C138 74 140 86 150 86 C156 86 160 82 164 78 C150 88 132 98 118 104 C108 108 112 120 122 116 C140 110 160 100 176 92 '
+         'C190 88 204 82 216 76 Z"/>'
+         '<path class="fillbg" d="M196 10 L216 76 L234 70 L214 4 Z"/>'
+         '<path d="M134 44 C138 48 138 54 134 58"/><path d="M103 75 C107 74 110 77 109 81"/><path d="M115 107 C119 106 121 109 120 113"/>'
+         '<path d="M160 34 C166 42 172 46 180 48"/><path d="M150 68 C154 70 156 74 156 78"/>')
+_UTENSIL = {
+    'chopsticks': '<path d="M190 20 L20 150"/><path d="M200 60 L30 180"/>',
+    'spoon': '<path d="M200 50 L96 128"/><path class="fillbg" d="M98 127 C82 128 56 146 48 164 C42 178 54 188 68 180 C86 170 102 148 100 132 Z"/>',
+    'fork': '<path d="M200 50 L84 137"/><path d="M76 128 L92 150"/><path d="M78 130 L56 147M82 135 L60 152M86 141 L64 158M90 146 L68 163"/>',
+}
+def hand(u, cls=''):
+    return f'<svg class="ill hand {cls}" viewBox="0 0 240 200" aria-hidden="true" focusable="false">{_UTENSIL[u]}{_HAND}</svg>'
+def sparkle(cls=''):
+    return f'<svg class="ill sparkle {cls}" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 3 C21 14 26 19 37 20 C26 21 21 26 20 37 C19 26 14 21 3 20 C14 19 19 14 20 3Z"/></svg>'
+def arrow(cls=''):
+    return f'<svg class="ill arrow {cls}" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><path d="M4 28 C30 34 70 34 112 22"/><path d="M100 14 L113 22 L101 31"/></svg>'
 
 SEAL = '<span class="seal" lang="zh-Hant" title="正 (zhèng): the real thing">正</span>'
 
@@ -183,6 +203,19 @@ DISHES = {
  'pickles': dict(img='b-pickles', size=172, sec='snacks', name=L('Taiwanese pickled cabbage', '台式泡菜'), zh='台式泡菜',
                d=L('Crunchy cabbage and carrot in a sweet-sour pickle, on the side.', '高麗菜和紅蘿蔔，酸甜爽脆的小菜。')),
 }
+
+NEW_DISHES = [
+ dict(id='kimchi-fried-rice', img='new-friedrice', hand='spoon', price='£12', chilli=True,
+      name=L('Kimchi & pork belly fried rice', '泡菜五花肉炒飯'), zh='泡菜五花肉炒飯',
+      d=L('Kimchi with pork belly and eggs.', '泡菜、五花肉和蛋一起炒。')),
+ dict(id='kung-pao-prawn', img='new-kungpao', hand='chopsticks', price=None, chilli=True,
+      name=L('Kung pao prawn rice bowl', '宮保蝦仁飯'), zh='宮保蝦仁飯',
+      d=L('King prawns, vegetables and peanuts in a tangy, sweet sauce, with or without chilli.', '大蝦、蔬菜和花生，酸甜醬汁，可選辣或不辣。')),
+ dict(id='pork-chop', img='new-porkchop', hand='fork', price='£13.5', chilli=False,
+      name=L('Taiwan thick-cut pork chop rice bowl', '台灣厚切排骨飯'), zh='台灣厚切排骨飯',
+      d=L('Deep-fried thick-cut pork chop soaked in braised pork sauce, with a braised egg and wok-fried dried radish.', '酥炸厚切排骨浸滷肉汁，配滷蛋和炒菜脯。')),
+]
+
 SECTIONS = [('rice', L('Rice', '飯')), ('noodles', L('Noodles', '麵')), ('sushi', L('Sushi', '壽司')), ('snacks', L('Snacks', '小吃'))]
 
 # ---------- pages ----------
@@ -241,8 +274,9 @@ def index(lang):
      ))[lang]
     h1_extra = ''
     order = ['beef', 'lurou', 'ramen', 'don', 'drynoodle', 'poke']
+    HANDS = {'beef': 'chopsticks', 'don': 'spoon', 'poke': 'fork'}
     bowls = ''.join(
-        f'<li class="bowl b-{k}"><a href="menu.html#{k}">{img(DISHES[k]["img"], "", DISHES[k]["size"], DISHES[k]["size"], base=b)}'
+        f'<li class="bowl b-{k}"><a href="menu.html#{k}">{hand(HANDS[k]) if k in HANDS else ""}{img(DISHES[k]["img"], "", DISHES[k]["size"], DISHES[k]["size"], base=b)}'
         f'<span class="bowl-name">{DISHES[k]["name"][lang]}{"" if lang=="zh" else f" <span lang=zh-Hant>{DISHES[k]["zh"]}</span>"}</span></a></li>'
         for k in order)
     hours = ''.join(f'<tr><th scope="row">{d}</th><td>{h}</td></tr>' for d, h in T['days'])
@@ -253,6 +287,7 @@ def index(lang):
       <div class="frost"></div><div class="clear"></div>
       {window_letters()}
       <div class="window-text">
+        {sparkle('sp-1')}{sparkle('sp-2')}
         <h1 id="h1">{T['h1']}</h1>
         {h1_extra}
         <p class="lead">{T['lead']}</p>
@@ -265,7 +300,7 @@ def index(lang):
 
   <section class="table" aria-labelledby="bowls-h">
     <div class="wrap">
-      <h2 id="bowls-h">{T['bowls_h']}</h2>
+      <h2 id="bowls-h">{sparkle()}{T['bowls_h']}{sparkle()}</h2>
       <ul class="bowls">{bowls}</ul>
       <p class="more"><a class="btn btn-light" href="menu.html">{T['bowls_more']} →</a></p>
     </div>
@@ -326,13 +361,13 @@ def menu(lang):
     T = L(dict(title='Menu · Wonderbowl! Loughborough', desc='Rice, noodles, sushi and snacks at Wonderbowl, 16 Baxter Gate, Loughborough.',
                h1='Rice, noodles, sushi, snacks',
                lead='Read down the window: the menu comes in the same four columns.',
-               note='Prices and today’s full list are on Deliveroo or at the counter.', order='Order on Deliveroo',
+               note='Prices for the rest of the menu are on Deliveroo or at the counter.', order='Order on Deliveroo',
                drink_h='Drinks', drink_p='Taiwanese and Japanese teas, juices, sodas and beer, in the fridge by the counter.',
                fridge_alt='The drinks fridge at Wonderbowl'),
           dict(title='菜單 · Wonderbowl! Loughborough', desc='Wonderbowl 菜單：飯、麵、壽司、小吃。Loughborough Baxter Gate 16 號。',
                h1='飯、麵、壽司、小吃',
                lead='跟店門口窗上寫的一樣，菜單分成四欄。',
-               note='價格和今天的完整品項，請看 Deliveroo 或到櫃台問。', order='Deliveroo 外送',
+               note='其他菜色的價格，請看 Deliveroo 或到櫃台問。', order='Deliveroo 外送',
                drink_h='飲料', drink_p='台灣和日本的茶飲、果汁、汽水和啤酒，就在櫃台旁的冰箱。',
                fridge_alt='Wonderbowl 的飲料冰箱'))[lang]
     secs = ''
@@ -348,7 +383,19 @@ def menu(lang):
       <h2 id="h-{sid}"><span class="vert" aria-hidden="true">{''.join(f'<span data-l="{c}"></span>' for c in sid)}</span><span class="label">{sname[lang]}</span></h2>
       <ul class="dishes">{items}</ul>
     </section>'''
-    tabs = ''.join(f'<a href="#{sid}">{sname[lang]}</a>' for sid, sname in SECTIONS)
+    tabs = f'<a href="#new">{"新菜" if lang=="zh" else "New"}</a>' + ''.join(f'<a href="#{sid}">{sname[lang]}</a>' for sid, sname in SECTIONS)
+    new_items = ''
+    for n in NEW_DISHES:
+        price = f'<span class="price">{n["price"]}</span>' if n['price'] else ''
+        sub = '' if lang == 'zh' else f'<span class="zh" lang="zh-Hant">{n["zh"]}</span>'
+        chilli = (' <svg class="chilli" viewBox="0 0 24 24" role="img" aria-label="' + ('辣' if lang == 'zh' else 'spicy') + '"><path d="M4 21C11 20 17 14 17.5 7c.1-1.6 2.4-1.7 2.6 0C21 15 13 22 4 21z" fill="#cf2e28"/><path d="M18.8 6.5c-.2-2 .6-3.6 2.4-4.5" stroke="#2f8a3b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>') if n['chilli'] else ''
+        new_items += (f'<li class="new-dish" id="{n["id"]}"><div class="new-pic">{hand(n["hand"])}{img(n["img"], "", 320, 320, base=b)}{price}</div>'
+                      f'<div class="new-text">{arrow()}<h3>{sub}{n["name"][lang]}{chilli}</h3><p>{n["d"][lang]}</p></div></li>')
+    new_h = '新上菜單' if lang == 'zh' else 'New on our menu'
+    new_sec = f'''<section class="new-sec" id="new" aria-labelledby="h-new">
+      <h2 id="h-new">{sparkle()}{new_h}{sparkle()}</h2>
+      <ul class="new-dishes">{new_items}</ul>
+    </section>'''
     main = f'''
 <main id="main">
   <section class="menu-hero">
@@ -361,6 +408,7 @@ def menu(lang):
   </section>
   <div class="wrap menu-body">
     <p class="menu-note">{T['note']} <a href="{DELIVEROO}" target="_blank" rel="noopener">{T['order']} →</a></p>
+    {new_sec}
     {secs}
     <section class="menu-sec drinks-sec" aria-labelledby="h-drinks">
       <h2 id="h-drinks"><span class="vert" aria-hidden="true">{''.join(f'<span data-l="{c}"></span>' for c in 'drinks')}</span><span class="label">{T['drink_h']}</span></h2>
@@ -374,7 +422,7 @@ def notfound():
     main = f'''
 <main id="main" class="nf">
   <div class="wrap">
-    {bowl('bowl-o huge')}
+    <div class="nf-art">{sparkle('sp-a')}{bowl('bowl-o huge')}{hand('chopsticks')}{sparkle('sp-b')}</div>
     <h1>This bowl is empty</h1>
     <p lang="zh-Hant" class="zh-line">這一碗是空的</p>
     <p class="actions"><a class="btn" href="/wonderbowl/">Back to the home page</a> <a class="btn btn-ghost" href="/wonderbowl/menu.html">See the menu</a></p>

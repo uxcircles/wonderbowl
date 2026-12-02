@@ -2,6 +2,7 @@
 @font-face { font-family: "Baloo 2"; src: url(assets/fonts/baloo2-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "Albert Sans"; src: url(assets/fonts/albert-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Albert Sans"; src: url(assets/fonts/albert-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Gochi Hand"; src: url(assets/fonts/gochi-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Huninn"; src: url(assets/fonts/huninn-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Noto Sans TC"; src: url(assets/fonts/notosanstc-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Noto Sans TC"; src: url(assets/fonts/notosanstc-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
@@ -96,7 +97,7 @@ html[lang="zh-Hant"] .window-text h1 { font-size: clamp(44px, 5.4vw, 72px); }
 /* ---------- the table: bowls from above ---------- */
 .table { background: var(--table) radial-gradient(ellipse at 30% 20%, #34373c, var(--table) 70%); color: #fff; padding: 72px 0 64px; }
 .table h2 { color: #fff; text-align: center; }
-.bowls { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px 16px; align-items: start; }
+.bowls { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px 16px; align-items: start; }
 .bowl a { display: grid; justify-items: center; gap: 12px; color: #fff; text-decoration: none; text-align: center; }
 .bowl img { width: 100%; max-width: 190px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 14px 28px rgba(0,0,0,.45); transition: transform .3s; }
 .bowl:nth-child(even) { margin-top: 44px; }
@@ -205,7 +206,7 @@ html[lang="zh-Hant"] .dish h3 { font-weight: 400; }
 @media (max-width: 900px) {
   .window-frame { grid-template-columns: 1fr; grid-template-rows: auto auto; min-height: 0; }
   .window-frame::after { display: none; }
-  .window-text { grid-row: 1; grid-column: 1; padding: 28px 22px 24px; }
+  .window-text { grid-row: 1; grid-column: 1; padding: 56px 22px 24px; }
   .frost { inset: 0; }
   .clear { position: relative; inset: auto; grid-row: 2; grid-column: 1; min-height: 340px; background-position: 30% center; border-top: 6px solid #9aa6b3; }
   .letters { position: relative; inset: auto; grid-row: 2; grid-column: 1; align-self: start; padding-right: 14px; gap: 5px; font-size: clamp(28px, 8.2vw, 50px); }
@@ -254,3 +255,55 @@ html[lang="zh-Hant"] .dish h3 { font-weight: 400; }
   .nav a { padding: 10px 5px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- line illustrations (after the hands, sparkles and arrows on the printed menu) ---------- */
+.ill { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.ill .fillbg { fill: var(--ill-bg, #fff); }
+.sparkle { width: 28px; height: 28px; color: var(--blue); flex: none; }
+.window-text { --ill-bg: transparent; }
+.window-text .sparkle { position: absolute; }
+.window-text .sp-1 { width: 34px; height: 34px; top: -4px; left: clamp(20px, 4vw, 56px); }
+.window-text .sp-2 { width: 22px; height: 22px; top: 30px; left: calc(clamp(20px, 4vw, 56px) + 44px); color: var(--red); }
+.table h2 { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.table h2 .sparkle { color: #fff; width: 26px; height: 26px; }
+.table h2 .sparkle:last-child { width: 18px; height: 18px; align-self: flex-start; }
+.bowl a { position: relative; }
+.bowl .hand { position: absolute; z-index: 2; width: 84%; top: -40%; right: -30%; color: #fff; --ill-bg: var(--table); pointer-events: none; }
+.bowl .hand { stroke-width: 3; }
+
+/* menu: New on our menu */
+.new-sec { padding: 40px 0 56px; border-bottom: 3px solid var(--frost); }
+.new-sec h2 { display: flex; align-items: center; gap: 14px; color: var(--blue); font-size: clamp(36px, 5vw, 60px); text-transform: uppercase; letter-spacing: 0; }
+html[lang="zh-Hant"] .new-sec h2 { text-transform: none; }
+.new-sec h2 .sparkle:last-child { width: 20px; height: 20px; align-self: flex-start; color: var(--red); }
+.new-dishes { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; }
+.new-pic { position: relative; max-width: 280px; margin: 40px auto 0 0; --ill-bg: var(--glass); }
+.new-pic img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; width: 100%; box-shadow: 0 10px 24px rgba(15,30,51,.2); border: 6px solid #dfe4ea; }
+.new-pic .hand { position: absolute; width: 66%; top: -26%; right: -18%; color: var(--blue); z-index: 2; }
+.price { position: absolute; left: -6px; top: -6px; z-index: 3; width: 72px; height: 72px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font: 800 24px/1 "Baloo 2", sans-serif; box-shadow: 0 0 0 4px var(--glass); }
+.new-text { position: relative; margin-top: 18px; }
+.new-text .arrow { width: 64px; height: 22px; color: var(--blue); transform: rotate(-125deg); position: absolute; left: 58%; top: -46px; z-index: 3; }
+.new-text h3 { font: 400 30px/1.12 "Gochi Hand", "Huninn", cursive; color: var(--blue); margin: 0 0 .25em; }
+html[lang="zh-Hant"] .new-text h3 { font-family: "Huninn", sans-serif; font-size: 28px; }
+.new-text h3 .zh { display: block; font: 400 18px/1.4 "Huninn", "Noto Sans TC", sans-serif; color: var(--red); margin-bottom: 2px; }
+.chilli { width: 22px; height: 22px; vertical-align: -2px; }
+.new-text p { color: #a3241f; margin: 0; }
+
+/* 404 */
+.nf-art { position: relative; width: 300px; height: 200px; margin: 0 auto 12px; --ill-bg: var(--glass); }
+.nf-art .huge { position: absolute; left: 30px; bottom: 0; margin: 0; }
+.nf-art .hand { position: absolute; right: 0; top: 0; width: 170px; color: var(--blue); }
+.nf-art .sp-a { position: absolute; left: 0; top: 10px; }
+.nf-art .sp-b { position: absolute; right: 10px; bottom: 10px; width: 20px; height: 20px; color: var(--red); }
+
+@media (max-width: 900px) {
+  .new-dishes { grid-template-columns: 1fr 1fr; }
+  .window-text .sp-1 { left: 22px; top: 14px; }
+  .window-text .sp-2 { left: 64px; top: 34px; }
+}
+@media (max-width: 720px) {
+  .new-dishes { grid-template-columns: 1fr; }
+  .new-pic { max-width: 240px; }
+  .bowl .hand { width: 74%; right: -14%; top: -34%; }
+  .bowls { margin-top: 72px; }
+}

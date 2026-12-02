@@ -23,6 +23,7 @@ def chinese(family, weight, name, text):
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     latin('Baloo 2', 800, 'baloo2-800.woff2')
+    latin('Gochi Hand', 400, 'gochi-400.woff2')
     latin('Albert Sans', 400, 'albert-400.woff2')
     latin('Albert Sans', 700, 'albert-700.woff2')
     text = ''
