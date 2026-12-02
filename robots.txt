@@ -1,0 +1,3 @@
+# Concept redesign: kept out of search so it never competes with the restaurant's own listings.
+User-agent: *
+Disallow: /
