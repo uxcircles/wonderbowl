@@ -79,8 +79,14 @@ p { margin: 0 0 1em; }
 .clear { position: absolute; inset: 0 0 0 46.5%; background: url(assets/img/spread.webp) 40% center / cover no-repeat; }
 .hero-art { position: absolute; inset: 0 0 0 46.5%; z-index: 2; pointer-events: none; --ill-bg: #fff; }
 .hero-art .sparkle { position: absolute; color: #fff; }
-.hero-art .hs-1 { width: 40px; height: 40px; top: 8%; right: 9%; }
-.hero-art .hs-2 { width: 24px; height: 24px; top: 16%; right: 17%; color: #ffd9d6; }
+.hero-art .hs-1 { width: 40px; height: 40px; top: 8%; left: 8%; }
+.hero-art .hs-2 { width: 24px; height: 24px; top: 16%; left: 17%; color: #ffd9d6; }
+.letters { position: absolute; top: 0; right: clamp(16px, 2.4vw, 36px); display: flex; align-items: flex-start; gap: 10px;
+  font: 800 clamp(50px, 7.4vh, 72px)/.8 "Baloo 2", system-ui, sans-serif; color: var(--ink); }
+.letters .col { display: flex; flex-direction: column; align-items: center; width: 1em; padding: .3em 0 .24em; background: rgba(243, 246, 250, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-radius: 0 0 .5em .5em; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.letters .col:nth-child(1) { color: var(--blue); } .letters .col:nth-child(3) { color: var(--red); }
+.letters .col span { display: block; height: .82em; }
+.letters .col span::before { content: attr(data-l); }
 .new-sticker { pointer-events: auto; position: absolute; left: 7%; bottom: 7%; width: 150px; height: 150px; border-radius: 50%; background: var(--red); color: #fff; text-decoration: none;
   display: grid; place-content: center; justify-items: center; text-align: center; padding: 18px; transform: rotate(-8deg); box-shadow: 0 0 0 5px #fff, 0 10px 24px rgba(0,0,0,.35); transition: transform .2s; }
 .new-sticker span { font: 400 29px/1 "Gochi Hand", "Huninn", cursive; }
@@ -212,6 +218,7 @@ html[lang="zh-Hant"] .dish h3 { font-weight: 400; }
   .clear { position: relative; inset: auto; grid-row: 2; grid-column: 1; min-height: 380px; background-position: 30% center; }
   .hero-art { position: relative; inset: auto; grid-row: 2; grid-column: 1; }
   .new-sticker { width: 124px; height: 124px; left: 5%; bottom: 6%; }
+  .letters { gap: 5px; right: 12px; font-size: clamp(28px, 8vw, 46px); }
   .new-sticker span { font-size: 28px; }
   .bowls { grid-template-columns: repeat(3, 1fr); }
   .bowl:nth-child(even) { margin-top: 0; }

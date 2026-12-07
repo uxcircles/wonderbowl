@@ -2,7 +2,7 @@
 Run:  python3 _build/pages.py   then  python3 _build/fonts.py  (re-subsets the Chinese fonts)"""
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '22'  # cache-bust: bump on every CSS/JS change
+V = '24'  # cache-bust: bump on every CSS/JS change
 
 BUSINESS = {'en': 'Wonderbowl', 'zh': 'Wonderbowl'}
 OFFICIAL_URL = 'https://maps.app.goo.gl/sCWmzcvtEZfXeiHs5'   # no website yet: their Google Maps listing
@@ -162,7 +162,8 @@ def map_data(lang):
 
 def hero_art(lang):
     label = '新菜上桌' if lang == 'zh' else 'New on our menu'
-    return (f'<div class="hero-art">{sparkle("hs-1")}{sparkle("hs-2")}'
+    cols = ''.join('<span class="col">' + ''.join(f'<span data-l="{c}"></span>' for c in w) + '</span>' for w in ('rice', 'noodles', 'sushi', 'snacks'))
+    return (f'<div class="hero-art"><div class="letters" aria-hidden="true">{cols}</div>{sparkle("hs-1")}{sparkle("hs-2")}'
             f'<a class="new-sticker" href="menu.html#new"><span>{label}</span>{arrow()}</a></div>')
 
 # ---------- dishes ----------
